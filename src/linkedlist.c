@@ -1,4 +1,5 @@
 #include <linkedlist.h>
+#include <stdlib.h>
 
 struct ll new_ll() {
     struct ll new;

@@ -1,4 +1,6 @@
 #include <hashmap.h>
+#include <stdio.h>
+#include <string.h>
 
 struct hashmap new_map() {
     struct hashmap new;
