@@ -1,5 +1,4 @@
 #include <hashmap.h>
-#include <stdio.h>
 #include <string.h>
 
 struct hashmap new_map() {
@@ -28,7 +27,7 @@ static unsigned int hash_map(const char *str) {
     return val % BUCKET_SIZE;
 }
 
-void insert_map(struct hashmap *map, const char *key, const char *value) {
+void insert_map(struct hashmap *map, const char *key, const void *value) {
     if(key == NULL) {
         return;
     }
@@ -45,7 +44,7 @@ void insert_map(struct hashmap *map, const char *key, const char *value) {
     insert_ll(&map->buckets[index], key, value);
 }
 
-const char *lookup_map(struct hashmap *map, const char *key) {
+const void *lookup_map(struct hashmap *map, const char *key) {
     if(key == NULL) {
         return NULL;
     }
@@ -65,7 +64,7 @@ int exists_map(struct hashmap *map, const char *key) {
     return lookup_map(map, key) != NULL;
 }
 
-const char *remove_map(struct hashmap *map, const char *key) {
+const void *remove_map(struct hashmap *map, const char *key) {
     if(key == NULL) {
         return NULL;
     }
@@ -74,7 +73,7 @@ const char *remove_map(struct hashmap *map, const char *key) {
 
     for(struct node *iter = map->buckets[index].head; iter != NULL; iter = iter->next) {
         if(strcmp(iter->key, key) == 0) {
-            const char *value = iter->value;
+            const void *value = iter->value;
             remove_ll(&map->buckets[index], iter);
             return value;
         }
@@ -83,18 +82,10 @@ const char *remove_map(struct hashmap *map, const char *key) {
     return NULL;
 }
 
-void foreach_map(struct hashmap *map, void (*cb)(const char *key, const char *value)) {
+void foreach_map(struct hashmap *map, void (*cb)(const char *key, const void *value)) {
     for(int count = 0; count < BUCKET_SIZE; ++count) {
         for(struct node *iter = map->buckets[count].head; iter != NULL; iter = iter->next) {
             cb(iter->key, iter->value);
         }
     }
-}
-
-static void print_value_map(const char *key, const char *value) {
-    printf("%s: %s\n", key, value);
-}
-
-void print_map(struct hashmap *map) {
-    foreach_map(map, &print_value_map);
 }

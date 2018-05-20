@@ -1,7 +1,7 @@
 #include <node.h>
 #include <stdlib.h>
 
-struct node *new_node(const char *key, const char *value) {
+struct node *new_node(const char *key, const void *value) {
     struct node *new = calloc(1, sizeof(struct node));
     new->next = NULL;
     new->prev = NULL;
@@ -10,7 +10,7 @@ struct node *new_node(const char *key, const char *value) {
     return new;
 }
 
-struct node *insert_node(struct node *entry, const char *key, const char *value) {
+struct node *insert_node(struct node *entry, const char *key, const void *value) {
     struct node *insert = new_node(key, value);
     insert->prev = entry;
 

@@ -9,7 +9,7 @@ struct ll new_ll() {
     return new;
 }
 
-void insert_ll(struct ll *list, const char *key, const char *value) {
+void insert_ll(struct ll *list, const char *key, const void *value) {
     list->list = insert_node(list->tail, key, value);
     list->tail = list->list;
 
