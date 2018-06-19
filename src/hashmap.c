@@ -60,6 +60,22 @@ const void *lookup_map(struct hashmap *map, const char *key) {
     return NULL;
 }
 
+const void *lookup_map_default(struct hashmap *map, const char *key, const void *default_value) {
+    if(key == NULL) {
+        return NULL;
+    }
+
+    int index = hash_map(key);
+
+    for(struct node *iter = map->buckets[index].head; iter != NULL; iter = iter->next) {
+        if(strcmp(iter->key, key) == 0) {
+            return iter->value;
+        }
+    }
+
+    return default_value;
+}
+
 int exists_map(struct hashmap *map, const char *key) {
     return lookup_map(map, key) != NULL;
 }
